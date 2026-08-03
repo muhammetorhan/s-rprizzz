@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130f1f">
+<title>Gülfem’e Küçük Bir Şey Hazırladım 💌</title>
+<style>
+:root{
+  --bg:#120e1b; --bg2:#1d1428; --card:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12); --txt:#fff8fb; --muted:#d8cbd6;
+  --pink:#ff6d9c; --rose:#ff97b8; --gold:#ffd27a; --violet:#9f85ff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:
+radial-gradient(circle at 20% 10%,rgba(255,109,156,.16),transparent 34%),
+radial-gradient(circle at 85% 85%,rgba(159,133,255,.14),transparent 36%),
+linear-gradient(160deg,var(--bg),var(--bg2));color:var(--txt);
+font-family:Inter,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif}
+body{position:fixed;inset:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#app{position:relative;width:100%;height:100dvh;min-height:100svh;display:grid;place-items:center;padding:
+max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overflow:hidden}
+.aurora{position:absolute;inset:-30%;filter:blur(60px);opacity:.28;background:
+conic-gradient(from 20deg,transparent,#ff5f94,transparent,#8e7cff,transparent,#ffd27a,transparent);
+animation:spin 20s linear infinite;pointer-events:none}
+.device{width:min(100%,440px);height:min(100%,850px);max-height:100%;position:relative;overflow:hidden;border-radius:34px;
+background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.06));
+border:1px solid rgba(255,255,255,.14);box-shadow:0 35px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.1);
+backdrop-filter:blur(18px)}
+.noise{position:absolute;inset:0;opacity:.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.top{height:68px;display:flex;align-items:center;padding:12px 16px;gap:11px;position:relative;z-index:5}
+.icon{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:
+linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:1px solid var(--line);font-size:21px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.meta{flex:1;min-width:0}.meta b{display:block;font-size:13px}.meta small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.step{font-size:10px;color:#f8c9d8;border:1px solid rgba(255,109,156,.25);background:rgba(255,109,156,.1);padding:7px 9px;border-radius:99px}
+.bar{position:absolute;left:16px;right:16px;bottom:0;height:3px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.bar i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .45s cubic-bezier(.2,.9,.2,1)}
+.stage{position:absolute;left:0;right:0;top:68px;bottom:0}
+.scene{position:absolute;inset:0;padding:18px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+opacity:0;transform:translateY(18px) scale(.98);filter:blur(7px);pointer-events:none;transition:.5s cubic-bezier(.2,.8,.2,1)}
+.scene.active{opacity:1;transform:none;filter:none;pointer-events:auto}
+.kicker{text-transform:uppercase;letter-spacing:2.2px;font-weight:900;font-size:10px;color:#ffb1c8}
+h1,h2{margin:9px 0 11px;letter-spacing:-1px;line-height:1.03}
+h1{font-size:clamp(29px,8vw,42px)} h2{font-size:clamp(25px,7vw,35px)}
+p{margin:0;max-width:350px;color:var(--muted);font-size:14px;line-height:1.55}
+.hero-card{width:100%;max-width:350px;margin-bottom:16px;border-radius:29px;padding:20px;background:
+linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.28);position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,109,156,.14);right:-70px;top:-90px;filter:blur(8px)}
+.illustration{height:155px;display:grid;place-items:center;position:relative}
+.moon{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9d8,#ffd47d 52%,#ffad75);box-shadow:0 0 42px rgba(255,210,122,.32);position:relative}
+.moon:before,.moon:after{content:"";position:absolute;border-radius:50%;background:rgba(122,82,102,.1)}
+.moon:before{width:20px;height:20px;left:24px;top:29px}.moon:after{width:13px;height:13px;right:25px;bottom:26px}
+.bird{position:absolute;font-size:53px;bottom:7px;right:64px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));animation:float 2.6s ease-in-out infinite}
+.btnrow{width:100%;display:flex;gap:10px;justify-content:center;margin-top:21px;min-height:54px;position:relative}
+.btn{min-width:128px;padding:14px 19px;border-radius:18px;font-weight:900;font-size:14px;transition:.2s;box-shadow:0 13px 26px rgba(0,0,0,.24)}
+.btn:active{transform:scale(.96)}
+.primary{background:linear-gradient(135deg,var(--pink),#ff8fb1);color:white}
+.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.note{margin-top:14px;padding:12px 14px;border-radius:17px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.16);font-size:12px;color:#f1dfe7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:18px}
+.tile{min-height:75px;padding:13px 10px;border-radius:19px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:800;font-size:13px;box-shadow:0 10px 20px rgba(0,0,0,.16)}
+.tile span{display:block;font-size:23px;margin-bottom:5px}
+.tile.wrong{animation:shake .35s}.tile.correct{animation:glow .55s}
+.memory{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:350px;margin-top:18px}
+.card{aspect-ratio:1;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid var(--line);display:grid;place-items:center;font-size:0;transition:.3s;transform-style:preserve-3d}
+.card.open,.card.done{font-size:28px;transform:rotateY(180deg);background:rgba(255,109,156,.14)}
+.balloon-area{width:100%;height:320px;max-height:42vh;margin-top:11px;border-radius:26px;position:relative;overflow:hidden;background:
+radial-gradient(circle at 50% 120%,rgba(255,109,156,.15),transparent 65%),rgba(255,255,255,.04);border:1px solid var(--line)}
+.balloon{position:absolute;width:64px;height:77px;border-radius:51% 49% 47% 53% / 58% 58% 42% 42%;display:grid;place-items:center;font-size:22px;color:white;
+box-shadow:inset -10px -12px 17px rgba(0,0,0,.15),0 15px 24px rgba(0,0,0,.22);animation:drift 3.8s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-9px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid currentColor}
+.balloon:before{content:"";position:absolute;width:1px;height:55px;background:rgba(255,255,255,.35);bottom:-63px}
+.msg{position:absolute;left:12px;right:12px;bottom:12px;padding:12px;border-radius:15px;background:rgba(15,10,24,.86);border:1px solid var(--line);font-size:12px;font-weight:900;opacity:0;transform:translateY(7px);transition:.2s}
+.msg.show{opacity:1;transform:none}
+.donkey{width:170px;height:170px;border-radius:42px;margin-bottom:14px;display:grid;place-items:center;font-size:88px;background:
+linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.27);transform:rotate(-2deg)}
+.meter{width:100%;height:15px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:21px 0 8px}
+.meter i{display:block;height:100%;width:7%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--gold));transition:.4s}
+.bigheart{font-size:96px;filter:drop-shadow(0 15px 18px rgba(255,109,156,.32));animation:beat 1.2s infinite}
+.finalcard{padding:16px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid var(--line);margin-top:15px;font-size:12px;color:#f6dde6;line-height:1.55}
+#noBtn{position:relative}
+.toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,14px);opacity:0;background:#fff;color:#2c1f2b;padding:10px 14px;border-radius:13px;font-size:11px;font-weight:900;z-index:30;transition:.25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:absolute;top:-18px;width:8px;height:14px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+.spark{position:absolute;pointer-events:none;font-size:18px;animation:spark .7s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes drift{50%{transform:translateY(-10px) rotate(3deg)}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes glow{50%{transform:scale(1.04);box-shadow:0 0 30px rgba(255,109,156,.35)}}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+@media(max-width:370px){h1{font-size:27px}h2{font-size:23px}.btn{min-width:116px;padding:13px 14px}.finalcard{font-size:11px;padding:13px}}
+@media(max-height:700px){.scene{padding-top:10px}.illustration{height:115px}.moon{width:88px;height:88px}.bird{font-size:43px;right:73px}.hero-card{margin-bottom:10px;padding:14px}.balloon-area{height:245px}.donkey{width:125px;height:125px;font-size:65px}.bigheart{font-size:72px}h1{font-size:29px}h2{font-size:25px}.btnrow{margin-top:14px}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="aurora"></div>
+<div class="device">
+<div class="noise"></div>
+<header class="top">
+<div class="icon">💌</div>
+<div class="meta"><b>Gülfem’e özel bir mesaj</b><small>Sosis için kalpten hazırlanmıştır</small></div>
+<div class="step" id="stepText">01 / 07</div>
+<div class="bar"><i id="bar"></i></div>
+</header>
+<main class="stage">
+
+<section class="scene active">
+<div class="hero-card">
+<div class="illustration"><div class="moon"></div><div class="bird">🕊️</div></div>
+<div class="kicker">küçük bir itiraf</div>
+<h1>Bugün sana geç döndüm, güzelim.</h1>
+<p>Bunun önemli sebepleri vardı, yavrum. Ama seni bekletmiş olmamı daha az kötü yapmıyor.</p>
+</div>
+<p>Bu yüzden sana sıradan bir “özür dilerim” mesajı değil, sadece Gülfem’e özel küçük bir yolculuk hazırladım.</p>
+<div class="btnrow"><button class="btn primary" onclick="go()">Başlayalım 💗</button></div>
+</section>
+
+<section class="scene">
+<div class="kicker">bölüm 1 · dürüstlük testi</div>
+<h2>Sosis’i bekletmenin bilimsel karşılığı nedir?</h2>
+<p>Doğru cevabı seç. Sistem son derece objektiftir.</p>
+<div class="grid">
+<button class="tile" onclick="wrong(this)"><span>😇</span>Mükemmel davranış</button>
+<button class="tile" onclick="correct(this,'Kabul edildi: küçük çaplı eşeklik tespit edildi 🫏')"><span>🫏</span>Minik bir eşeklik</button>
+<button class="tile" onclick="wrong(this)"><span>🧠</span>Stratejik sessizlik</button>
+<button class="tile" onclick="wrong(this)"><span>🕵️</span>Gizli görev</button>
+</div>
+</section>
+
+<section class="scene">
+<div class="kicker">bölüm 2 · hafıza oyunu</div>
+<h2>Kalpleri eşleştir 💞</h2>
+<p>Üç çifti bulduğunda sıradaki bölüme geçeceksin.</p>
+<div class="memory" id="memory"></div>
+</section>
+
+<section class="scene">
+<div class="kicker">bölüm 3 · mesaj avı</div>
+<h2>Balonların içindekileri bul 🎈</h2>
+<p>En az 5 balon patlat.</p>
+<div class="balloon-area" id="balloonArea"><div class="msg" id="msg"></div></div>
+</section>
+
+<section class="scene">
+<div class="kicker">bölüm 4 · resmî açıklama</div>
+<div class="donkey">🫏</div>
+<h2>Evet… bugün eşek bendim, Sosis.</h2>
+<p>Ama seni önemsemediğim için değil, hayatım. Bazen yoğunluk içinde doğru şeyi zamanında söyleyemiyorum.</p>
+<div class="meter"><i id="meter"></i></div>
+<p id="meterTxt" style="font-size:12px">Sevgi seviyesi: %7</p>
+<div class="btnrow"><button class="btn primary" onclick="fill()">Sevgi ekle + 💗</button></div>
+</section>
+
+<section class="scene">
+<div class="kicker">son karar</div>
+<h2>Beni affettin mi, Gülfem? 🥺</h2>
+<p id="ask">Dikkatli seç, yavrum. “Hayır” butonunda bazı teknik sorunlar olabilir.</p>
+<div class="btnrow" id="forgive">
+<button class="btn primary" id="yesBtn" onclick="finish()">Evet, affettim 💖</button>
+<button class="btn ghost" id="noBtn" onclick="nope()" ontouchstart="escapeNo()">Hayır</button>
+</div>
+<div class="note">Sistem kalbinin doğru cevabı zaten bildiğini düşünüyor.</div>
+</section>
+
+<section class="scene">
+<div class="bigheart">💖</div>
+<div class="kicker">iyi ki varsın</div>
+<h1>Seni çok seviyorum, Sosiissssss! 💖</h1>
+<p>Bugün seni beklettiysem ve canını sıktıysam gerçekten özür dilerim, güzelim. Yoğun olsam bile sana kısa bir haber vermem gerektiğini biliyorum.</p>
+<div class="finalcard">Bu sitenin özeti: Ben biraz eşeklik yaptım, Gülfem benim hayatım, Sosis’im çok değerli ve ben onun gönlünü almak istiyorum. Seni çok seviyorum Sosiissssss, yavruuum! 🤍🫏</div>
+<div class="btnrow"><button class="btn primary" onclick="burst()">Sevgi patlat ✨</button></div>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+</div>
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];let step=0,matched=0,popped=0,love=7,noCount=0,first=null,lock=false;
+function show(n){scenes.forEach((s,i)=>s.classList.toggle('active',i===n));step=n;
+document.getElementById('bar').style.width=(n/(scenes.length-1)*100)+'%';
+document.getElementById('stepText').textContent=String(n+1).padStart(2,'0')+' / 07'}
+function go(){show(Math.min(step+1,6))}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>e.classList.remove('show'),1500)}
+function wrong(el){el.classList.add('wrong');toast('Bu cevap fazla iyimser 😌');setTimeout(()=>el.classList.remove('wrong'),350)}
+function correct(el,m){el.classList.add('correct');toast(m);setTimeout(go,900)}
+function spark(x,y){for(let i=0;i<8;i++){const s=document.createElement('i');s.className='spark';s.textContent=['💗','✨','🌸'][i%3];s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',((Math.random()-.5)*130)+'px');s.style.setProperty('--y',((Math.random()-.5)*130)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),750)}}
+const symbols=['💗','🌸','✨','💗','🌸','✨'].sort(()=>Math.random()-.5);
+symbols.forEach((v,i)=>{let b=document.createElement('button');b.className='card';b.dataset.v=v;b.onclick=()=>flip(b);document.getElementById('memory').appendChild(b)})
+function flip(b){if(lock||b.classList.contains('done')||b===first)return;b.classList.add('open');b.textContent=b.dataset.v;
+if(!first){first=b;return} lock=true;if(first.dataset.v===b.dataset.v){first.classList.add('done');b.classList.add('done');matched++;toast('Bir çift bulundu 💞');first=null;lock=false;if(matched===3)setTimeout(go,800)}
+else{setTimeout(()=>{first.classList.remove('open');b.classList.remove('open');first.textContent='';b.textContent='';first=null;lock=false},650)}}
+const msgs=['Seni seviyorum, Gülfem 💗','İyi ki varsın, hayatım ✨','Gülüşün favorim, yavrum 🥰','Özür dilerim, güzelim 🫶','Kalbim sende, Sosis 💘','Bugünlük eşek benim 🫏','Barışalım mı, hayatım? 🌸','Sana kıyamam, güzelim 🤍'];
+const colors=['#ff6d9c','#ff9b5e','#8f7cff','#46c7a6','#ff86b4','#5ca8ff','#e8b94f','#ec7181'];
+const area=document.getElementById('balloonArea');
+for(let i=0;i<8;i++){let b=document.createElement('button');b.className='balloon';b.textContent='♡';b.style.background=colors[i];b.style.color=colors[i];
+b.style.left=(5+(i%4)*23+Math.random()*3)+'%';b.style.top=(8+Math.floor(i/4)*43+Math.random()*4)+'%';b.style.animationDelay=(-Math.random()*3)+'s';b.onclick=e=>pop(e,b,i);area.appendChild(b)}
+function pop(e,b,i){if(b.dataset.x)return;b.dataset.x=1;popped++;spark(e.clientX,e.clientY);b.style.transition='.16s';b.style.transform='scale(1.5)';b.style.opacity='0';setTimeout(()=>b.remove(),180);
+const m=document.getElementById('msg');m.textContent=msgs[i];m.classList.add('show');setTimeout(()=>m.classList.remove('show'),850);if(popped>=5)setTimeout(()=>{toast('Mesajlar kalbine ulaştı 💌');setTimeout(go,700)},450)}
+function fill(){love=Math.min(100,love+Math.floor(13+Math.random()*14));document.getElementById('meter').style.width=love+'%';document.getElementById('meterTxt').textContent='Sevgi seviyesi: %'+love;spark(innerWidth/2,innerHeight*.66);if(love>=100){toast('Sevgi seviyesi taştı 💞');setTimeout(go,850)}}
+function escapeNo(){const b=document.getElementById('noBtn');const x=(Math.random()-.5)*170,y=(Math.random()-.5)*95;b.style.transform=`translate(${x}px,${y}px) scale(.92)`}
+function nope(){noCount++;const t=['Emin misin? 🤨','Bence yanlışlıkla bastın…','Bir daha düşün tatlım 🥺','Sistem bu cevabı reddetti 😌','Kalbin başka söylüyor gibi…'];document.getElementById('ask').textContent=t[Math.min(noCount-1,t.length-1)];
+document.getElementById('yesBtn').style.transform=`scale(${Math.min(1.52,1+noCount*.1)})`;escapeNo()}
+function finish(){show(6);burst()}
+function burst(){for(let i=0;i<55;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff6d9c','#ffd27a','#8f7cff','#7ce2c3','#fff'][i%5];c.style.animationDuration=(1.7+Math.random()*1.8)+'s';c.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}}
+</script>
+</body>
+</html>
